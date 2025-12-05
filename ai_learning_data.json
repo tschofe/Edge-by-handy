@@ -1,0 +1,232 @@
+{
+  "threshold_bpm": 120,
+  "baseline_bpm": null,
+  "sessions": [
+    {
+      "timestamp": "2025-12-05T16:03:34.225569",
+      "duration_seconds": 5.600606203079224,
+      "threshold_bpm": null,
+      "baseline_bpm": null,
+      "max_hr": 77,
+      "avg_hr": 76.875,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T16:03:49.679687",
+      "duration_seconds": 3.954530954360962,
+      "threshold_bpm": null,
+      "baseline_bpm": null,
+      "max_hr": 85,
+      "avg_hr": 81.66666666666667,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T16:04:46.806423",
+      "duration_seconds": 46.04360890388489,
+      "threshold_bpm": null,
+      "baseline_bpm": null,
+      "max_hr": 85,
+      "avg_hr": 81.32203389830508,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T16:04:53.984749",
+      "duration_seconds": 5.498974323272705,
+      "threshold_bpm": null,
+      "baseline_bpm": null,
+      "max_hr": 87,
+      "avg_hr": 86.57142857142857,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T16:04:58.903768",
+      "duration_seconds": 3.010586738586426,
+      "threshold_bpm": null,
+      "baseline_bpm": null,
+      "max_hr": 85,
+      "avg_hr": 83.75,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T16:10:00.320954",
+      "duration_seconds": 272.2635476589203,
+      "threshold_bpm": null,
+      "baseline_bpm": null,
+      "max_hr": 101,
+      "avg_hr": 97.08333333333333,
+      "mode": "learning"
+    },
+    {
+      "timestamp": "2025-12-05T16:51:57.023632",
+      "duration_seconds": 73.85852909088135,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 92,
+      "avg_hr": 86.38333333333334,
+      "mode": "learning"
+    },
+    {
+      "timestamp": "2025-12-05T17:29:58.462865",
+      "duration_seconds": 10.739375352859497,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 90,
+      "avg_hr": 89.38461538461539,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T17:40:20.249467",
+      "duration_seconds": 7.195661306381226,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 79,
+      "avg_hr": 76.77777777777777,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T17:40:36.181427",
+      "duration_seconds": 8.717196464538574,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 84,
+      "avg_hr": 80.36363636363636,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T17:40:38.860866",
+      "duration_seconds": 1.6693966388702393,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 79,
+      "avg_hr": 79.0,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T17:46:25.688391",
+      "duration_seconds": 52.777612924575806,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 70,
+      "avg_hr": 66.95,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T17:50:11.991109",
+      "duration_seconds": 9.1942617893219,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 69,
+      "avg_hr": 69.0,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T17:50:17.778935",
+      "duration_seconds": 3.0740842819213867,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 71,
+      "avg_hr": 70.25,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T17:50:33.744746",
+      "duration_seconds": 9.957064390182495,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 74,
+      "avg_hr": 71.58333333333333,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T17:50:39.939133",
+      "duration_seconds": 2.734724283218384,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 74,
+      "avg_hr": 73.33333333333333,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T17:54:58.743132",
+      "duration_seconds": 40.91282296180725,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 80,
+      "avg_hr": 74.46938775510205,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T18:01:18.746456",
+      "duration_seconds": 11.108489036560059,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 82,
+      "avg_hr": 77.0,
+      "mode": "learning"
+    },
+    {
+      "timestamp": "2025-12-05T18:08:57.885059",
+      "duration_seconds": 58.7542986869812,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 75,
+      "avg_hr": 73.04166666666667,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T18:15:23.558811",
+      "duration_seconds": 99.941082239151,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 76,
+      "avg_hr": 71.3,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T18:18:57.909187",
+      "duration_seconds": 52.03737926483154,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 79,
+      "avg_hr": 73.30909090909091,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T18:22:07.679926",
+      "duration_seconds": 27.64646029472351,
+      "threshold_bpm": 140,
+      "baseline_bpm": null,
+      "max_hr": 75,
+      "avg_hr": 72.81481481481481,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T18:26:49.548356",
+      "duration_seconds": 83.56861925125122,
+      "threshold_bpm": 80,
+      "baseline_bpm": null,
+      "max_hr": 80,
+      "avg_hr": 73.98333333333333,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T18:42:34.706736",
+      "duration_seconds": 23.88544988632202,
+      "threshold_bpm": 80,
+      "baseline_bpm": null,
+      "max_hr": 76,
+      "avg_hr": 72.80952380952381,
+      "mode": "edging"
+    },
+    {
+      "timestamp": "2025-12-05T18:54:52.986031",
+      "duration_seconds": 25.190247774124146,
+      "threshold_bpm": 80,
+      "baseline_bpm": null,
+      "max_hr": 71,
+      "avg_hr": 66.60714285714286,
+      "mode": "edging"
+    }
+  ],
+  "total_sessions": 1
+}

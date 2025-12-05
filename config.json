@@ -1,0 +1,65 @@
+{
+  "serial_port": "COM4",
+  "baud_rate": 115200,
+  "websocket_port": 8765,
+  "data_directory": "recordings",
+  "handy": {
+    "connection_key": "",
+    "api_base_url": "https://www.handyfeeling.com/api/handy/v2",
+    "default_mode": "HAMP",
+    "safety_max_speed": 100,
+    "emergency_stop_enabled": true
+  },
+  "ai": {
+    "learning_sessions_required": 3,
+    "warning_zone_percent": 80,
+    "danger_zone_percent": 90,
+    "critical_zone_percent": 100,
+    "min_speed": 0,
+    "max_speed": 100,
+    "user_max_speed": 100,
+    "max_stroke_length_percent": 100,
+    "reaction_time_ms": 500,
+    "data_file": "ai_learning_data.json",
+    "stop_and_go": {
+      "enabled": true,
+      "safe_zone_pause_seconds": 0,
+      "warning_zone_pause_seconds": 2,
+      "danger_zone_pause_seconds": 5,
+      "critical_zone_pause_seconds": 10,
+      "min_time_between_pauses_seconds": 15
+    },
+    "patterns": {
+      "mode": "auto",
+      "safe_zone_patterns": [
+        "WAVE",
+        "RAMP_UP",
+        "PULSE"
+      ],
+      "warning_zone_patterns": [
+        "WAVE",
+        "CONSTANT"
+      ],
+      "danger_zone_patterns": [
+        "CONSTANT",
+        "RAMP_DOWN",
+        "STOP_AND_GO"
+      ],
+      "critical_zone_patterns": [
+        "STOP_AND_GO"
+      ],
+      "wave_frequency": 0.1,
+      "wave_amplitude_percent": 15,
+      "pulse_duration_seconds": 2,
+      "pulse_boost_percent": 20,
+      "ramp_duration_seconds": 10
+    },
+    "orgasm_sequence": {
+      "speed": 100,
+      "duration_seconds": 30,
+      "cooldown_duration_seconds": 20,
+      "cooldown_speed_start": 60,
+      "cooldown_speed_end": 0
+    }
+  }
+}

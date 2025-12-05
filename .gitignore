@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Project Specific
+recordings/
+*.csv
+style.css.backup

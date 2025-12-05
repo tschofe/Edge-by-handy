@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Rate Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="heart-icon">❤️</span>
+                    Heart Rate Monitor
+                </h1>
+                <div class="connection-status" id="connectionStatus">
+                    <div class="status-indicator"></div>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="left-column">
+                <!-- Current Heart Rate Display -->
+                <section class="heart-rate-display">
+                    <div class="hr-card">
+                        <div class="hr-label">Current Heart Rate</div>
+                        <div class="hr-value" id="currentHR">--</div>
+                        <div class="hr-unit">bpm</div>
+                        <div class="sensor-status" id="sensorStatus">
+                            <span class="sensor-icon">📡</span>
+                            <span class="sensor-text">Waiting for data...</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chart Section -->
+                <section class="chart-section">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h2>History</h2>
+                            <div class="chart-controls">
+                                <button class="btn-icon" id="clearChart" title="Clear History">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="heartRateChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Biofeedback Section -->
+                <section class="biofeedback-section">
+                    <div class="biofeedback-card">
+                        <h2>Biofeedback</h2>
+                        <div class="zone-status-display">
+                            <div class="zone-status" id="zoneStatus">Inactive</div>
+                        </div>
+                        <div class="zone-meter-container">
+                            <div class="zone-meter-bar">
+                                <div class="zone-indicator" id="zoneIndicator"></div>
+                                <div class="zone-target-range" id="zoneTargetRange"></div>
+                            </div>
+                            <div class="zone-markers">
+                                <span class="marker-low">Low</span>
+                                <span class="marker-target">Target Zone</span>
+                                <span class="marker-high">AI Limit (<span id="limitValue">--</span>)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Statistics and Controls -->
+                <div class="bottom-grid">
+                    <!-- Statistics -->
+                    <section class="stats-section">
+                        <div class="stats-card">
+                            <h2>Statistics</h2>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-label">Average</div>
+                                    <div class="stat-value" id="avgHR">--</div>
+                                    <div class="stat-unit">bpm</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Minimum</div>
+                                    <div class="stat-value" id="minHR">--</div>
+                                    <div class="stat-unit">bpm</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Maximum</div>
+                                    <div class="stat-value" id="maxHR">--</div>
+                                    <div class="stat-unit">bpm</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Duration</div>
+                                    <div class="stat-value" id="duration">00:00</div>
+                                    <div class="stat-unit">min</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Controls -->
+                    <section class="controls-section">
+                        <div class="controls-card">
+                            <h2>Recording</h2>
+                            <div class="controls-grid">
+                                <button class="btn btn-primary" id="startRecording">
+                                    <span class="btn-icon">⏺</span>
+                                    Start Recording
+                                </button>
+                                <button class="btn btn-secondary" id="stopRecording" disabled>
+                                    <span class="btn-icon">⏹</span>
+                                    Stop Recording
+                                </button>
+                                <button class="btn btn-accent" id="exportData">
+                                    <span class="btn-icon">💾</span>
+                                    Export Data
+                                </button>
+                                <button class="btn btn-outline" id="clearSession">
+                                    <span class="btn-icon">🔄</span>
+                                    Reset Session
+                                </button>
+                            </div>
+                            <div class="recording-info" id="recordingInfo">
+                                <span class="recording-indicator"></span>
+                                <span class="recording-text">Ready to record</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <!-- The Handy Connection Section -->
+                <section class="handy-section">
+                    <div class="handy-card">
+                        <h2>🤖 The Handy Control</h2>
+
+                        <!-- Connection Status -->
+                        <div class="handy-status" id="handyStatus">
+                            <div class="status-badge disconnected">
+                                <span class="status-dot"></span>
+                                <span class="status-text">Disconnected</span>
+                            </div>
+                            <div class="device-info" id="deviceInfo" style="display: none;">
+                                <span id="deviceModel">--</span> | FW: <span id="deviceFirmware">--</span>
+                            </div>
+                        </div>
+
+                        <!-- Connection Key Input -->
+                        <div class="connection-input" id="connectionInput">
+                            <label for="connectionKey">Connection Key:</label>
+                            <input type="text" id="connectionKey" placeholder="Enter your Connection Key">
+                            <button class="btn btn-primary" id="connectHandy">
+                                <span class="btn-icon">🔗</span>
+                                Connect
+                            </button>
+                        </div>
+
+                        <!-- Connected Controls -->
+                        <div class="handy-controls" id="handyControls" style="display: none;">
+                            <button class="btn btn-secondary" id="disconnectHandy">
+                                <span class="btn-icon">🔌</span>
+                                Disconnect
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Control Section -->
+                <section class="ai-control-section" id="aiControlSection" style="display: none;">
+                    <div class="ai-control-card">
+                        <h2>🧠 AI Edging Control</h2>
+
+                        <!-- AI Status Display -->
+                        <div class="ai-status-display">
+                            <div class="ai-mode-badge" id="aiModeBadge">
+                                <span class="mode-icon">⏸️</span>
+                                <span class="mode-text">Stopped</span>
+                            </div>
+                            <div class="ai-zone-badge" id="aiZoneBadge">
+                                <span class="zone-text">--</span>
+                            </div>
+                        </div>
+
+                        <!-- Speed Display -->
+                        <div class="speed-display">
+                            <div class="speed-label">Current Speed</div>
+                            <div class="speed-value" id="currentSpeed">0</div>
+                            <div class="speed-unit">%</div>
+                        </div>
+
+                        <!-- AI Control Buttons -->
+                        <div class="ai-control-buttons">
+                            <button class="btn btn-success" id="startAI">
+                                <span class="btn-icon">▶️</span>
+                                Start AI Edging
+                            </button>
+                            <button class="btn btn-warning" id="stopAI" disabled>
+                                <span class="btn-icon">⏹️</span>
+                                Stop AI
+                            </button>
+                        </div>
+
+                        <!-- Mode Selection -->
+                        <div class="mode-selection">
+                            <label>
+                                <input type="radio" name="aiMode" value="learning" id="modeLearning">
+                                <span>🎓 Learning Mode</span>
+                            </label>
+                            <label>
+                                <input type="radio" name="aiMode" value="edging" id="modeEdging" checked>
+                                <span>🎯 Edging Mode</span>
+                            </label>
+                        </div>
+
+                        <!-- Orgasm Button (Big and Prominent) -->
+                        <div class="orgasm-control">
+                            <button class="btn btn-orgasm" id="triggerOrgasm" disabled>
+                                <span class="btn-icon">💥</span>
+                                ORGASM
+                            </button>
+                            <p class="orgasm-hint">Ends edging and starts climax sequence</p>
+
+                            <button class="btn btn-success" id="reportOrgasm" style="width: 100%; margin-top: 0.75rem;"
+                                disabled>
+                                <span class="btn-icon">✅</span>
+                                Report Orgasm
+                            </button>
+                            <p class="orgasm-hint">Report & Learn (starts cooldown)</p>
+                        </div>
+
+                        <!-- Emergency Stop -->
+                        <div class="emergency-controls">
+                            <button class="btn btn-emergency" id="emergencyStop">
+                                <span class="btn-icon">🚨</span>
+                                EMERGENCY STOP
+                            </button>
+                        </div>
+
+                        <!-- Threshold Setting -->
+                        <div class="threshold-setting">
+                            <label for="thresholdInput">Threshold (bpm):</label>
+                            <input type="number" id="thresholdInput" min="60" max="200" placeholder="e.g. 120">
+                            <button class="btn btn-outline" id="setThreshold">
+                                <span class="btn-icon">📍</span>
+                                Set
+                            </button>
+                        </div>
+
+                        <!-- Configuration Controls -->
+                        <div class="config-controls">
+                            <h3>⚙️ Settings</h3>
+
+                            <!-- Max Speed Slider -->
+                            <div class="slider-control">
+                                <label for="maxSpeedSlider">
+                                    Max Speed: <span id="maxSpeedValue">100</span>%
+                                </label>
+                                <input type="range" id="maxSpeedSlider" min="0" max="100" value="100" step="5">
+                            </div>
+
+                            <!-- Stroke Length Slider -->
+                            <div class="slider-control">
+                                <label for="strokeLengthSlider">
+                                    Stroke Length: <span id="strokeLengthValue">100</span>%
+                                </label>
+                                <input type="range" id="strokeLengthSlider" min="0" max="100" value="100" step="5">
+                            </div>
+
+                            <!-- Current Pattern Display -->
+                            <div class="pattern-display">
+                                <label>Current Pattern:</label>
+                                <div class="pattern-badge" id="currentPatternBadge">
+                                    <span class="pattern-icon">🎨</span>
+                                    <span class="pattern-name" id="currentPatternName">CONSTANT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Heart Rate Monitor | Daten von Coospo H808S via ESP32</p>
+        </footer>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
