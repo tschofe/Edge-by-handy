@@ -1,3 +1,16 @@
+
+
+
+<img width="1733" height="898" alt="image" src="https://github.com/user-attachments/assets/c69f1e29-ec10-4299-a765-57fbc8eaf77d" />
+
+
+
+
+
+
+
+
+
 # AI Edging Heart Rate Monitor
 
 An intelligent, biofeedback-driven system that uses real-time heart rate data to control **The Handy** for automated edging sessions. The system learns your arousal patterns and dynamically adjusts stimulation to keep you in the target zone.
